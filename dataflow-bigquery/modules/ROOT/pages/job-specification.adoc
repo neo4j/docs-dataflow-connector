@@ -57,7 +57,7 @@ If neither is set, the template uses the current project and create its own data
 ====
 
 [WARNING]
-Columns of type `BIGNUMERIC`, `GEOGRAPHY`, `JSON`, `INTERVAL` and `STRUCT` are not supported.
+Columns of type `RANGE` and `INTERVAL` are not supported by Beam's BigQuery schema conversion. `STRUCT` values are only usable with custom Cypher query targets; node and relationship properties cannot store maps.
 
 [#source-full-example]
 === Example

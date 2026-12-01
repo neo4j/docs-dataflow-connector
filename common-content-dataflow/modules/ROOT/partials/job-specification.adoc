@@ -154,7 +154,7 @@ Each node object must at minimum have attributes `source`, `name`, `labels`, `pr
   "properties": [
     {
       "source_field": "<bigQueryColumnName>",
-      "target_field": "<neo4jPropertyName>",
+      "target_property": "<neo4jPropertyName>",
       "target_property_type": "<neo4jPropertyType>"
     },
     { <propertyObj2> },
@@ -168,8 +168,13 @@ Each node object must at minimum have attributes `source`, `name`, `labels`, `pr
 - `name` (string) -- A human-friendly name for the target (unique among all names).
 - `labels` (list of strings) -- link:https://medium.com/neo4j/graph-modeling-labels-71775ff7d121[Labels] to mark the nodes with.
 - `properties` (list of objects) -- Mapping between source columns and node properties. +
-Valid values for `target_property_type` are: `boolean`, `byte_array` (assumes base64 encoding), `date`, `duration`, `float`, `integer`, `local_date`, `local_datetime`, `local_time`, `point`, `string`, `zoned_datetime`, `zoned_time`.
+Valid values for `target_property_type` are: `boolean`, `byte_array` (assumes base64 encoding), `date`, `duration`, `float`, `integer`, `local_datetime`, `local_time`, `point`, `string`, `zoned_datetime`, `zoned_time`, their `*_array` forms (`boolean_array`, `date_array`, `float_array`, `integer_array`, `local_datetime_array`, `local_time_array`, `point_array`, `string_array`, `zoned_datetime_array`, `zoned_time_array`), and the vector types `integer_vector`, `float_vector`, `float32_vector`, `integer8_vector`, `integer16_vector`, `integer32_vector`.
 {target_property_type-valid-values-extra}
++
+[NOTE]
+====
+Not every value is supported by every source type. Text sources, for example, do not support array or vector types. `target_property_type` only drives parsing for text sources; it does not coerce BigQuery values. See xref:data-type-conversions.adoc[Data type conversions].
+====
 - `write_mode` (string) -- The creation mode in Neo4j. Either `create` or `merge`. See link:https://neo4j.com/docs/cypher-manual/current/clauses/create/[`CREATE`] and link:https://neo4j.com/docs/cypher-manual/current/clauses/merge/[`MERGE`] for info on the Cypher clauses behavior.
 
 
@@ -305,28 +310,28 @@ The options `key_constraints` and `existence_constraints` require Neo4j/Aura Ent
   "properties": [
     {
       "source_field": "person_tmdbId",
-      "target_field": "id",
+      "target_property": "id",
       "target_property_type": "string"
     },
     {
       "source_field": "name",
-      "target_field": "name",
+      "target_property": "name",
       "target_property_type": "string"
     },
     {
       "source_field": "bornIn",
-      "target_field": "bornLocation",
+      "target_property": "bornLocation",
       "target_property_type": "string"
     },
     {
       "source_field": "born",
-      "target_field": "bornDate",
-      "target_property_type": "local_date"
+      "target_property": "bornDate",
+      "target_property_type": "date"
     },
     {
       "source_field": "died",
-      "target_field": "diedDate",
-      "target_property_type": "local_date"
+      "target_property": "diedDate",
+      "target_property_type": "date"
     }
   ],
   "schema": {
@@ -487,7 +492,7 @@ Relationships may also map source columns as properties.
   "properties": [
     {
       "source_field": "<bigQueryColumnName>",
-      "target_field": "<neo4jPropertyName>",
+      "target_property": "<neo4jPropertyName>",
       "target_property_type": "<neo4jPropertyType>"
     },
     { <propertyObj2> },
@@ -497,9 +502,13 @@ Relationships may also map source columns as properties.
 ----
 
 - `properties` (list of objects) -- Mapping between source columns and relationship properties. +
-Valid values for `target_property_type` are: `boolean`, `byte_array` (assumes base64 encoding), `date`, `duration`, `float`, `integer`, `local_date`, `local_datetime`, `local_time`, `point`, `string`, `zoned_datetime`, `zoned_time`.
+Valid values for `target_property_type` are: `boolean`, `byte_array` (assumes base64 encoding), `date`, `duration`, `float`, `integer`, `local_datetime`, `local_time`, `point`, `string`, `zoned_datetime`, `zoned_time`, their `*_array` forms (`boolean_array`, `date_array`, `float_array`, `integer_array`, `local_datetime_array`, `local_time_array`, `point_array`, `string_array`, `zoned_datetime_array`, `zoned_time_array`), and the vector types `integer_vector`, `float_vector`, `float32_vector`, `integer8_vector`, `integer16_vector`, `integer32_vector`.
 {target_property_type-valid-values-extra}
-
++
+[NOTE]
+====
+Not every value is supported by every source type. Text sources, for example, do not support array or vector types. `target_property_type` only drives parsing for text sources; it does not coerce BigQuery values. See xref:data-type-conversions.adoc[Data type conversions].
+====
 
 [#relationship-schema]
 ==== Schema definition
@@ -637,7 +646,7 @@ The options `key_constraints` and `existence_constraints` require Neo4j/Aura Ent
   "properties": [
     {
       "source_field": "role",
-      "target_field": "role",
+      "target_property": "role",
       "target_property_type": "string"
     }
   ]
