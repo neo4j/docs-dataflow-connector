@@ -1,11 +1,15 @@
-include::{common}:partial$data-type-conversions-intro.adoc[]
+= Data type conversions
+
+include::{common}:partial$data-type-conversions.adoc[tags=intro]
+
 
 [#text-types-to-neo4j]
 == Text sources to Neo4j
 
 Text sources include external CSV files and inline text data. Source rows start as nullable Beam `STRING` fields, and target mappings decide how each value is cast.
 
-IMPORTANT: If a mapping omits `target_property_type`, the field is treated as `string`.
+[IMPORTANT]
+If a mapping omits `target_property_type`, the field is treated as `string`.
 
 [cols="1,1,1,1", options="header"]
 |===
@@ -85,9 +89,10 @@ IMPORTANT: If a mapping omits `target_property_type`, the field is treated as `s
 | Not supported. The job fails at pipeline construction with `Unsupported property type`.
 |===
 
+
 [#null-values]
 == Null values
 
 For text sources, missing/invalid values are converted to Cypher `null` values, with a warning in the job logs. Arrays also become `null`. Vector and `duration` types fail the job.
 
-include::{common}:partial$data-type-conversions-nulls.adoc[]
+include::{common}:partial$data-type-conversions.adoc[tags=nulls]

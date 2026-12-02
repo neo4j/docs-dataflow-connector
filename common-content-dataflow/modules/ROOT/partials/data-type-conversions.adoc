@@ -1,3 +1,19 @@
+= Data type conversions
+
+tag::intro[]
+
+Data conversion in the template is two-fold:
+
+1. the source data is converted to a corresponding link:https://beam.apache.org/[Apache Beam] data type
+2. the Beam data is then converted to Neo4j data types
+
+end::intro[]
+
+
+tag::nulls[]
+
 For node and relationship targets, assigning Cypher `null` to a non-key property means Neo4j does not store that property. If the property already exists on a matched entity, it is removed. Key property values must not be `null`.
 
 For custom Cypher query targets, `null` values are passed as query parameters; their effect depends on the Cypher query.
+
+end::nulls[]

@@ -1,11 +1,15 @@
-include::{common}:partial$data-type-conversions-intro.adoc[]
+= Data type conversions
+
+include::{common}:partial$data-type-conversions.adoc[tags=intro]
+
 
 [#bigquery-types-to-neo4j]
 == BigQuery types to Neo4j
 
 BigQuery value conversion is driven by the BigQuery query result schema.
 
-IMPORTANT: Property mapping types specified with `target_property_type` do not currently coerce BigQuery values before they are written to Neo4j. To change a BigQuery value type, cast or transform it in the source query.
+[IMPORTANT]
+Property mapping types specified with `target_property_type` do not coerce BigQuery values before they are written to Neo4j. To change a BigQuery value type, cast or transform it in the source query.
 
 [cols="1,1,1,3", options="header"]
 |===
@@ -103,4 +107,4 @@ When a Beam `MAP` value reaches the writer, only string keys are supported. Map 
 
 BigQuery `NULL` values are passed through as Cypher `null` values.
 
-include::{common}:partial$data-type-conversions-nulls.adoc[]
+include::{common}:partial$data-type-conversions.adoc[tags=nulls]
