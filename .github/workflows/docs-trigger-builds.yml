@@ -3,6 +3,11 @@ name: "Trigger docs builds"
 # Dispatches output generation builds. The reusable workflow determines which builds are
 # triggered, the branch that each build runs on, and the environment (prod or dev) that the
 # build generates output for.
+#
+# This repository has several docsets, so each push builds a PDF only for the
+# docsets whose folder it changes. A change in common-content-dataflow, or in a path that no docset
+# claims, builds every PDF. To build now, run this workflow from the branch, and choose a
+# docset or all.
 
 permissions:
   contents: read
@@ -16,20 +21,20 @@ on:
     - 'dev'
     - '0.1'
   workflow_dispatch:
+    inputs:
+      pdf-docset:
+        description: "The PDF to build: the folder of one docset (for example dataflow-bigquery), or all. Leave blank to work it out from the last push."
+        type: string
+        required: false
+        default: ''
 
 jobs:
   trigger:
     name: Trigger builds
     uses: neo4j/docs-tools/.github/workflows/reusable-docs-trigger-builds.yml@v2
-    # Inputs you can add:
-    # with:
-    #   # docs-dir: the path in the repo that contains the documentation source. You only need
-    #   # to provide a value if the source is not in the repo root.
-    #   docs-dir: docs
-    #   # pdf: false: by default a PDF build is always triggered. Add this if you do not want to
-    #   # generate a PDF for this project.
-    #   pdf: false
-    #   # pdf-docsets: true: one PDF for each docset, for a repo with several docsets.
-    #   pdf-docsets: true
+    with:
+      pdf-docsets: true
+      pdf-shared-paths: common-content-dataflow
+      pdf-docset: ${{ inputs.pdf-docset }}
     secrets:
       DOCS_DISPATCH_TOKEN: ${{ secrets.DOCS_DISPATCH_TOKEN }}
