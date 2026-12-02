@@ -97,9 +97,6 @@ IMPORTANT: Property mapping types specified with `target_property_type` do not c
 
 When a Beam `MAP` value reaches the writer, only string keys are supported. Map values are recursively converted, and non-string keys fail to write.
 
-For BigQuery sources, the type implied by a legacy bucket does not affect conversion; it is used only for schema and constraint generation.
-
-include::{common}:partial$data-type-conversions-legacy.adoc[]
 
 [#null-values]
 == Null values
