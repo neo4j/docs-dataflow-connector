@@ -7,7 +7,7 @@ Text sources include external CSV files and inline text data. Source rows start 
 
 IMPORTANT: If a mapping omits `target_property_type`, the field is treated as `string`.
 
-[cols="1,1,2,3", options="header"]
+[cols="1,1,1,1", options="header"]
 |===
 | `target_property_type`
 | Target Beam type
